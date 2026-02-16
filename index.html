@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StoryCast - Accessible audio and video storytelling for everyone. Discover engaging stories with full transcripts and captions.">
+  <title>StoryCast - Where Stories Come Alive</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
+  <!-- Header -->
+  <header class="site-header">
+    <div class="site-header__container">
+      <a href="index.html" class="site-header__logo">
+        <span>🎧</span>
+        <span>StoryCast</span>
+      </a>
+      
+      <nav class="nav" aria-label="Primary Navigation">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a href="index.html" class="nav__link nav__link--active" aria-current="page">Home</a>
+          </li>
+          <li class="nav__item">
+            <a href="#featured-stories" class="nav__link">Stories</a>
+          </li>
+          <li class="nav__item">
+            <a href="about.html" class="nav__link">About</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__container">
+        <h1 id="hero-title" class="hero__title">StoryCast: Where Stories Come Alive</h1>
+        <p class="hero__subtitle">Accessible audio and video storytelling for everyone, with full transcripts and captions.</p>
+        <div class="hero__cta">
+          <a href="#featured-stories" class="btn btn--primary">Explore Stories</a>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Featured Stories Section -->
+    <section id="featured-stories" class="section featured-stories" aria-labelledby="featured-title">
+      <div class="container">
+        <header class="featured-stories__header">
+          <h2 id="featured-title">Featured Stories</h2>
+          <p>Discover our collection of accessible audio and video content</p>
+        </header>
+        
+        <div class="grid grid--auto-fit featured-stories__grid">
+          <!-- Story Card 1 -->
+          <article class="media-card">
+            <div class="media-card__inner">
+              <div class="media-card__thumbnail">
+                <img src="assets/images/mindfulness-thumb.jpg" alt="Peaceful meditation scene with person in nature">
+                <span class="media-card__badge media-card__badge--audio">Audio</span>
+              </div>
+              <div class="media-card__content">
+                <h3 class="media-card__title">
+                  <a href="story/story1.html">The Art of Mindfulness</a>
+                </h3>
+                <p class="media-card__description">
+                  Discover the transformative power of mindfulness through guided meditation and practical techniques for daily life.
+                </p>
+                <div class="media-card__meta">
+                  <span class="media-card__duration">⏱️ 5 min</span>
+                  <span>🎯 Educational</span>
+                </div>
+                <div class="media-card__cta">
+                  <a href="story/story1.html" class="btn btn--primary btn--small">Listen Now</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Story Card 2 -->
+          <article class="media-card">
+            <div class="media-card__inner">
+              <div class="media-card__thumbnail">
+                <img src="assets/images/pottery-thumb.jpg" alt="Potter's hands shaping clay on a spinning wheel">
+                <span class="media-card__badge media-card__badge--video">Video</span>
+              </div>
+              <div class="media-card__content">
+                <h3 class="media-card__title">
+                  <a href="story/story2.html">A Day in the Life of a Potter</a>
+                </h3>
+                <p class="media-card__description">
+                  Journey into the world of traditional pottery making. Watch as skilled hands transform raw clay into beautiful art.
+                </p>
+                <div class="media-card__meta">
+                  <span class="media-card__duration">⏱️ 3 min</span>
+                  <span>🎬 Documentary</span>
+                </div>
+                <div class="media-card__cta">
+                  <a href="story/story2.html" class="btn btn--primary btn--small">Watch Now</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Story Card 3 -->
+          <article class="media-card">
+            <div class="media-card__inner">
+              <div class="media-card__thumbnail">
+                <img src="assets/images/grandma-thumb.jpg" alt="Elderly woman smiling in a cozy kitchen">
+                <span class="media-card__badge media-card__badge--audio">Audio</span>
+              </div>
+              <div class="media-card__content">
+                <h3 class="media-card__title">
+                  <a href="story/story3.html">Grandma's Recipe</a>
+                </h3>
+                <p class="media-card__description">
+                  A heartwarming story about family traditions, cooking, and the memories that bind generations together.
+                </p>
+                <div class="media-card__meta">
+                  <span class="media-card__duration">⏱️ 4 min</span>
+                  <span>❤️ Personal</span>
+                </div>
+                <div class="media-card__cta">
+                  <a href="story/story3.html" class="btn btn--primary btn--small">Listen Now</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    
+    <!-- About Preview Section -->
+    <section class="section section--alt about-preview" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-preview__content">
+          <div class="about-preview__text">
+            <h2 id="about-title">Our Mission</h2>
+            <p>
+              StoryCast is dedicated to making storytelling accessible to everyone. We believe that great stories should be enjoyed by all, regardless of ability.
+            </p>
+            <p>
+              Every story on our platform includes full transcripts, captions, and is designed with accessibility at its core, meeting WCAG 2.1 AA standards.
+            </p>
+            <a href="about.html" class="btn btn--secondary">Learn More About Us</a>
+          </div>
+          
+          <div class="about-preview__callout">
+            <h3>♿ 100% Accessible</h3>
+            <p>
+              All our content meets WCAG 2.1 AA accessibility standards, ensuring everyone can enjoy our stories.
+            </p>
+            <ul style="list-style: none; margin: 1rem 0 0 0;">
+              <li>✓ Full transcripts for all audio</li>
+              <li>✓ Captions for all video</li>
+              <li>✓ Keyboard navigable</li>
+              <li>✓ Screen reader friendly</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="site-footer__container">
+      <div class="site-footer__content">
+        <div class="site-footer__section">
+          <h3>StoryCast</h3>
+          <p>Accessible storytelling for everyone.</p>
+        </div>
+        
+        <div class="site-footer__section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="about.html#accessibility">Accessibility</a></li>
+          </ul>
+        </div>
+        
+        <div class="site-footer__section">
+          <h3>Support</h3>
+          <ul>
+            <li><a href="about.html#accessibility">Accessibility Statement</a></li>
+            <li><a href="#main-content">Back to Top</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="site-footer__bottom">
+        <p>&copy; 2026 StoryCast. All rights reserved. Built with accessibility in mind.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

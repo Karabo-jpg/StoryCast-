@@ -1,0 +1,248 @@
+// =============================================================================
+// BASE: TYPOGRAPHY
+// =============================================================================
+// Global typography styles using design tokens
+
+// Headings
+// -----------------------------------------------------------------------------
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    @include heading-base;
+    color: $text-primary;
+}
+
+h1 {
+    font-size: $h1-font-size-mobile;
+    font-weight: $h1-font-weight;
+    line-height: $h1-line-height;
+    letter-spacing: $h1-letter-spacing;
+
+    @include respond-above('md') {
+        font-size: $h1-font-size;
+    }
+}
+
+h2 {
+    font-size: $h2-font-size-mobile;
+    font-weight: $h2-font-weight;
+    line-height: $h2-line-height;
+    letter-spacing: $h2-letter-spacing;
+
+    @include respond-above('md') {
+        font-size: $h2-font-size;
+    }
+}
+
+h3 {
+    font-size: $h3-font-size-mobile;
+    font-weight: $h3-font-weight;
+    line-height: $h3-line-height;
+    letter-spacing: $h3-letter-spacing;
+
+    @include respond-above('md') {
+        font-size: $h3-font-size;
+    }
+}
+
+h4 {
+    font-size: $h4-font-size;
+    font-weight: $h4-font-weight;
+    line-height: $h4-line-height;
+    letter-spacing: $h4-letter-spacing;
+}
+
+h5 {
+    font-size: $h5-font-size;
+    font-weight: $h5-font-weight;
+    line-height: $h5-line-height;
+    letter-spacing: $h5-letter-spacing;
+}
+
+h6 {
+    font-size: $h6-font-size;
+    font-weight: $h6-font-weight;
+    line-height: $h6-line-height;
+    letter-spacing: $h6-letter-spacing;
+    text-transform: uppercase;
+}
+
+// Body Text
+// -----------------------------------------------------------------------------
+p {
+    @include body-text;
+    margin-bottom: $spacing-4;
+    color: $text-secondary;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+// Links
+// -----------------------------------------------------------------------------
+a {
+    color: $color-primary;
+    font-weight: $link-font-weight;
+    text-decoration: $link-text-decoration;
+    transition: $transition-color;
+
+    @include hover-capable {
+        &:hover {
+            color: $color-primary-dark;
+        }
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}
+
+// Strong and emphasis
+// -----------------------------------------------------------------------------
+strong,
+b {
+    font-weight: $font-weight-semibold;
+}
+
+em,
+i {
+    font-style: italic;
+}
+
+// Lists
+// -----------------------------------------------------------------------------
+ul,
+ol {
+    list-style-position: outside;
+    margin-left: $spacing-6;
+    margin-bottom: $spacing-4;
+    color: $text-secondary;
+
+    li {
+        margin-bottom: $spacing-2;
+        line-height: $line-height-relaxed;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
+ul {
+    list-style-type: disc;
+}
+
+ol {
+    list-style-type: decimal;
+}
+
+// Blockquotes
+// -----------------------------------------------------------------------------
+blockquote {
+    margin: $spacing-6 0;
+    padding-left: $spacing-6;
+    border-left: 4px solid $color-primary;
+    font-style: italic;
+    color: $text-secondary;
+
+    p {
+        margin-bottom: $spacing-3;
+    }
+
+    cite {
+        display: block;
+        margin-top: $spacing-3;
+        font-size: $font-size-sm;
+        font-style: normal;
+        color: $text-muted;
+
+        &::before {
+            content: '— ';
+        }
+    }
+}
+
+// Code
+// -----------------------------------------------------------------------------
+code {
+    font-family: $font-mono;
+    font-size: 0.875em;
+    padding: 0.125em 0.25em;
+    background-color: $bg-section;
+    border-radius: $border-radius-sm;
+    color: $text-primary;
+}
+
+pre {
+    margin: $spacing-4 0;
+    padding: $spacing-4;
+    background-color: $bg-section;
+    border-radius: $border-radius-md;
+    overflow-x: auto;
+
+    code {
+        padding: 0;
+        background: none;
+        font-size: $font-size-sm;
+    }
+}
+
+// Small text
+// -----------------------------------------------------------------------------
+small,
+.text-small {
+    font-size: $body-small-font-size;
+    line-height: $body-small-line-height;
+}
+
+// Large text
+// -----------------------------------------------------------------------------
+.text-large {
+    font-size: $body-large-font-size;
+    line-height: $body-large-line-height;
+}
+
+// Text utilities
+// -----------------------------------------------------------------------------
+.text-muted {
+    color: $text-muted;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-truncate {
+    @include text-truncate;
+}
+
+// Captions and labels
+// -----------------------------------------------------------------------------
+.caption,
+figcaption {
+    font-size: $caption-font-size;
+    line-height: $caption-line-height;
+    color: $text-muted;
+    margin-top: $spacing-2;
+}
+
+label {
+    font-size: $label-font-size;
+    font-weight: $label-font-weight;
+    letter-spacing: $label-letter-spacing;
+    display: block;
+    margin-bottom: $spacing-2;
+}
+
+// Horizontal rule
+// -----------------------------------------------------------------------------
+hr {
+    border: none;
+    height: 1px;
+    background-color: $border-light;
+    margin: $spacing-8 0;
+}

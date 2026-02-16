@@ -1,0 +1,58 @@
+// =============================================================================
+// LAYOUT: HEADER
+// =============================================================================
+// Site header with navigation
+
+.site-header {
+    background-color: $bg-body;
+    border-bottom: 1px solid $border-light;
+    position: sticky;
+    top: 0;
+    z-index: $z-index-sticky;
+
+    &__container {
+        @include container;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: $spacing-4;
+        padding-bottom: $spacing-4;
+
+        @include respond-above('md') {
+            padding-top: $spacing-6;
+            padding-bottom: $spacing-6;
+        }
+    }
+
+    &__logo {
+        font-size: $h3-font-size;
+        font-weight: $font-weight-bold;
+        color: $color-primary;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: $spacing-2;
+
+        &:hover {
+            color: $color-primary-dark;
+        }
+    }
+}
+
+// Skip Link (for accessibility)
+// -----------------------------------------------------------------------------
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    background-color: $color-primary;
+    color: $text-on-primary;
+    padding: $spacing-3 $spacing-4;
+    text-decoration: none;
+    font-weight: $font-weight-semibold;
+    z-index: $z-index-modal;
+
+    &:focus {
+        top: 0;
+    }
+}

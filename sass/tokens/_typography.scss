@@ -1,0 +1,168 @@
+// =============================================================================
+// DESIGN TOKENS: TYPOGRAPHY
+// =============================================================================
+// Typography system using Inter font with modular scale
+
+// Font Families
+// -----------------------------------------------------------------------------
+$font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    'Helvetica Neue', Arial, sans-serif;
+$font-mono: 'Courier New', Courier, monospace;
+
+// Base Font Size
+// -----------------------------------------------------------------------------
+$font-size-base: 16px; // Root font size
+$font-size-base-rem: 1rem; // 16px
+
+// Modular Scale (1.25 - Major Third)
+// -----------------------------------------------------------------------------
+$font-size-xs: 0.75rem; // 12px - Tiny text
+$font-size-sm: 0.875rem; // 14px - Small text
+$font-size-base: 1rem; // 16px - Body text
+$font-size-md: 1.125rem; // 18px - Large body
+$font-size-lg: 1.25rem; // 20px - H4
+$font-size-xl: 1.563rem; // 25px - H3
+$font-size-2xl: 1.953rem; // 31px - H2
+$font-size-3xl: 2.441rem; // 39px - H1
+$font-size-4xl: 3.052rem; // 49px - Hero text (if needed)
+
+// Font Weights
+// -----------------------------------------------------------------------------
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Line Heights
+// -----------------------------------------------------------------------------
+$line-height-tight: 1.2; // Headings
+$line-height-snug: 1.375; // Tighter body text
+$line-height-normal: 1.5; // Default
+$line-height-relaxed: 1.6; // Body paragraphs
+$line-height-loose: 1.8; // Very open spacing
+
+// Letter Spacing
+// -----------------------------------------------------------------------------
+$letter-spacing-tight: -0.025em;
+$letter-spacing-normal: 0;
+$letter-spacing-wide: 0.025em;
+$letter-spacing-wider: 0.05em;
+
+// Heading Styles
+// -----------------------------------------------------------------------------
+// H1 - Page titles
+$h1-font-size: $font-size-3xl;
+$h1-font-size-mobile: $font-size-2xl;
+$h1-font-weight: $font-weight-bold;
+$h1-line-height: $line-height-tight;
+$h1-letter-spacing: $letter-spacing-tight;
+
+// H2 - Section headings
+$h2-font-size: $font-size-2xl;
+$h2-font-size-mobile: $font-size-xl;
+$h2-font-weight: $font-weight-bold;
+$h2-line-height: $line-height-tight;
+$h2-letter-spacing: $letter-spacing-tight;
+
+// H3 - Subsection headings
+$h3-font-size: $font-size-xl;
+$h3-font-size-mobile: $font-size-lg;
+$h3-font-weight: $font-weight-semibold;
+$h3-line-height: 1.3;
+$h3-letter-spacing: $letter-spacing-normal;
+
+// H4 - Component headings
+$h4-font-size: $font-size-lg;
+$h4-font-weight: $font-weight-semibold;
+$h4-line-height: 1.3;
+$h4-letter-spacing: $letter-spacing-normal;
+
+// H5 - Small headings
+$h5-font-size: $font-size-base;
+$h5-font-weight: $font-weight-semibold;
+$h5-line-height: 1.4;
+$h5-letter-spacing: $letter-spacing-normal;
+
+// H6 - Smallest headings
+$h6-font-size: $font-size-sm;
+$h6-font-weight: $font-weight-semibold;
+$h6-line-height: 1.4;
+$h6-letter-spacing: $letter-spacing-wide;
+
+// Body Text Styles
+// -----------------------------------------------------------------------------
+$body-font-size: $font-size-base;
+$body-font-weight: $font-weight-normal;
+$body-line-height: $line-height-relaxed;
+$body-letter-spacing: $letter-spacing-normal;
+
+$body-large-font-size: $font-size-md;
+$body-large-line-height: $line-height-relaxed;
+
+$body-small-font-size: $font-size-sm;
+$body-small-line-height: $line-height-normal;
+
+// Special Text Styles
+// -----------------------------------------------------------------------------
+$caption-font-size: $font-size-sm;
+$caption-line-height: $line-height-normal;
+$caption-font-weight: $font-weight-normal;
+
+$label-font-size: $font-size-sm;
+$label-font-weight: $font-weight-medium;
+$label-letter-spacing: $letter-spacing-wide;
+
+$button-font-size: $font-size-base;
+$button-font-weight: $font-weight-semibold;
+$button-letter-spacing: $letter-spacing-wide;
+
+$link-font-weight: $font-weight-medium;
+$link-text-decoration: underline;
+
+// Typography Map for Dynamic Access
+// -----------------------------------------------------------------------------
+$typography: (
+    'h1': ('size': $h1-font-size,
+        'weight': $h1-font-weight,
+        'line-height': $h1-line-height,
+        'letter-spacing': $h1-letter-spacing ),
+    'h2': ('size': $h2-font-size,
+        'weight': $h2-font-weight,
+        'line-height': $h2-line-height,
+        'letter-spacing': $h2-letter-spacing ),
+    'body': ('size': $body-font-size,
+        'weight': $body-font-weight,
+        'line-height': $body-line-height,
+        'letter-spacing': $body-letter-spacing )
+);
+
+// Typography Mixins
+// -----------------------------------------------------------------------------
+@mixin heading-base {
+    font-family: $font-primary;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    margin-top: 0;
+    margin-bottom: 0.5em;
+}
+
+@mixin body-text {
+    font-family: $font-primary;
+    font-size: $body-font-size;
+    font-weight: $body-font-weight;
+    line-height: $body-line-height;
+    letter-spacing: $body-letter-spacing;
+}
+
+@mixin text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@mixin text-clamp($lines: 2) {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

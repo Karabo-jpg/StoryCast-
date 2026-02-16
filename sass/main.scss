@@ -1,0 +1,33 @@
+// =============================================================================
+// STORYCAST - MAIN SCSS FILE
+// =============================================================================
+// This is the main Sass file that imports all partials
+
+// Import Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+// Design Tokens
+@import 'tokens/colors';
+@import 'tokens/typography';
+@import 'tokens/spacing';
+@import 'tokens/breakpoints';
+
+// Base Styles
+@import 'base/reset';
+@import 'base/typography';
+
+// Layout
+@import 'layout/grid';
+@import 'layout/header';
+@import 'layout/footer';
+
+// Components
+@import 'components/navigation';
+@import 'components/buttons';
+@import 'components/media-card';
+@import 'components/player';
+
+// Pages
+@import 'pages/home';
+@import 'pages/story';
+@import 'pages/about';

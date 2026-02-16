@@ -1,0 +1,59 @@
+// =============================================================================
+// LAYOUT: FOOTER
+// =============================================================================
+// Site footer
+
+.site-footer {
+    background-color: $bg-footer;
+    color: $text-on-dark;
+    padding: $spacing-12 0 $spacing-6;
+    margin-top: $spacing-16;
+
+    &__container {
+        @include container;
+    }
+
+    &__content {
+        display: grid;
+        gap: $spacing-8;
+        margin-bottom: $spacing-8;
+
+        @include respond-above('md') {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    &__section {
+        h3 {
+            color: $text-on-dark;
+            font-size: $font-size-lg;
+            margin-bottom: $spacing-4;
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+
+            li {
+                margin-bottom: $spacing-2;
+            }
+        }
+
+        a {
+            color: $color-gray-300;
+            text-decoration: none;
+
+            &:hover {
+                color: $text-on-dark;
+            }
+        }
+    }
+
+    &__bottom {
+        padding-top: $spacing-6;
+        border-top: 1px solid rgba($text-on-dark, 0.2);
+        text-align: center;
+        color: $color-gray-500;
+        font-size: $font-size-sm;
+    }
+}

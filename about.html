@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="About StoryCast - Our mission for accessible storytelling. Learn about our commitment to WCAG 2.1 AA accessibility standards.">
+    <title>About StoryCast | Accessible Storytelling for Everyone</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <!-- Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="site-header__container">
+            <a href="index.html" class="site-header__logo">
+                <span>🎧</span>
+                <span>StoryCast</span>
+            </a>
+
+            <nav class="nav" aria-label="Primary Navigation">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="index.html" class="nav__link">Home</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="index.html#featured-stories" class="nav__link">Stories</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="about.html" class="nav__link nav__link--active" aria-current="page">About</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-header__title">About StoryCast</h1>
+                <p class="page-header__subtitle">Our mission for accessible storytelling</p>
+            </div>
+        </div>
+
+        <!-- Mission Section -->
+        <section class="section mission" aria-labelledby="mission-title">
+            <div class="container">
+                <div class="mission__content">
+                    <h2 id="mission-title">Our Mission</h2>
+                    <p>
+                        At StoryCast, we believe that everyone deserves access to great stories, regardless of their
+                        abilities.
+                        Our mission is to create and curate engaging audio and video content that is fully accessible to
+                        all users,
+                        including those who rely on assistive technologies.
+                    </p>
+                    <p>
+                        We are committed to breaking down barriers in digital storytelling by ensuring every piece of
+                        content
+                        meets the highest accessibility standards. Through thoughtful design, comprehensive transcripts,
+                        accurate captions,
+                        and semantic markup, we make storytelling truly inclusive.
+                    </p>
+                    <p>
+                        StoryCast was built from the ground up with accessibility at its core, not as an afterthought.
+                        We demonstrate that beautiful, engaging web experiences and full accessibility can coexist
+                        harmoniously.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accessibility Features Section -->
+        <section id="accessibility" class="section section--alt accessibility-features"
+            aria-labelledby="accessibility-title">
+            <div class="container">
+                <header class="section__header" style="text-align: center; margin-bottom: 3rem;">
+                    <h2 id="accessibility-title">Accessibility Features</h2>
+                    <p>How we ensure StoryCast is accessible to everyone</p>
+                </header>
+
+                <div class="accessibility-features__grid">
+                    <!-- Feature 1 -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">📝</div>
+                        <h3 class="feature-card__title">Full Transcripts</h3>
+                        <p class="feature-card__description">
+                            Every audio story includes a complete, accurate transcript with timestamps.
+                            Users can read along, search for specific content, or download transcripts for offline
+                            access.
+                        </p>
+                    </article>
+
+                    <!-- Feature 2 -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">📹</div>
+                        <h3 class="feature-card__title">Video Captions</h3>
+                        <p class="feature-card__description">
+                            All video content features synchronized captions using WebVTT format.
+                            Captions include dialogue, speaker identification, and relevant sound descriptions.
+                        </p>
+                    </article>
+
+                    <!-- Feature 3 -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">⌨️</div>
+                        <h3 class="feature-card__title">Keyboard Navigation</h3>
+                        <p class="feature-card__description">
+                            Navigate the entire site using only your keyboard.
+                            Clear focus indicators show your current position, and skip links let you bypass repeated
+                            content.
+                        </p>
+                    </article>
+
+                    <!-- Feature 4 -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">🔊</div>
+                        <h3 class="feature-card__title">Screen Reader Support</h3>
+                        <p class="feature-card__description">
+                            Semantic HTML5, ARIA landmarks, and descriptive labels ensure compatibility with screen
+                            readers like NVDA, JAWS, and VoiceOver.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Standards Compliance Section -->
+        <section class="section" aria-labelledby="standards-title">
+            <div class="container content-centered">
+                <div class="standards">
+                    <h2 id="standards-title">WCAG 2.1 AA Compliant</h2>
+
+                    <div class="standards__badge" role="img" aria-label="WCAG 2.1 Level AA Compliant">
+                        <span aria-hidden="true">♿</span>
+                        <span>WCAG 2.1 Level AA</span>
+                    </div>
+
+                    <p>
+                        StoryCast meets the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA standards.
+                        This means our site follows internationally recognized best practices for web accessibility.
+                    </p>
+
+                    <h3>Our Compliance Includes:</h3>
+                    <ul class="standards__list">
+                        <li>Color contrast ratios exceeding 4.5:1 for normal text and 3:1 for large text</li>
+                        <li>All non-text content has text alternatives (alt text, transcripts, captions)</li>
+                        <li>Content is fully operable via keyboard without time limits</li>
+                        <li>Clear focus indicators with minimum 3:1 contrast ratio</li>
+                        <li>Logical heading hierarchy and semantic HTML structure</li>
+                        <li>Consistent navigation across all pages</li>
+                        <li>Form labels and error identification (where applicable)</li>
+                        <li>Responsive design that works at 200% zoom without loss of functionality</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Engagement Section -->
+        <section class="section section--alt" aria-labelledby="engagement-title">
+            <div class="container">
+                <div class="two-column">
+                    <div>
+                        <h2 id="engagement-title">Get Involved</h2>
+                        <p>
+                            We're always looking to improve and expand our collection of accessible stories.
+                            If you have feedback about our accessibility features or suggestions for new content,
+                            we'd love to hear from you.
+                        </p>
+                        <p>
+                            <strong>How to reach us:</strong>
+                        </p>
+                        <ul>
+                            <li>Email: accessibility@storycast.example.com</li>
+                            <li>Provide feedback on our accessibility features</li>
+                            <li>Report any accessibility issues you encounter</li>
+                            <li>Suggest new stories or topics</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3>Technical Information</h3>
+                        <p><strong>Technologies Used:</strong></p>
+                        <ul>
+                            <li>Semantic HTML5</li>
+                            <li>Sass/CSS with BEM methodology</li>
+                            <li>CSS Grid and Flexbox</li>
+                            <li>Container Queries for responsive components</li>
+                            <li>WebVTT for captions</li>
+                            <li>No frameworks - pure vanilla code</li>
+                        </ul>
+
+                        <p><strong>Browser Compatibility:</strong></p>
+                        <ul>
+                            <li>Chrome (latest)</li>
+                            <li>Firefox (latest)</li>
+                            <li>Safari (latest)</li>
+                            <li>Edge (latest)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="site-footer__container">
+            <div class="site-footer__content">
+                <div class="site-footer__section">
+                    <h3>StoryCast</h3>
+                    <p>Accessible storytelling for everyone.</p>
+                </div>
+
+                <div class="site-footer__section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="#accessibility">Accessibility</a></li>
+                    </ul>
+                </div>
+
+                <div class="site-footer__section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#accessibility">Accessibility Statement</a></li>
+                        <li><a href="#main-content">Back to Top</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="site-footer__bottom">
+                <p>&copy; 2026 StoryCast. All rights reserved. Built with accessibility in mind.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

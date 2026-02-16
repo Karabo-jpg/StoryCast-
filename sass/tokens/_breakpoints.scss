@@ -1,0 +1,215 @@
+// =============================================================================
+// DESIGN TOKENS: BREAKPOINTS
+// =============================================================================
+// Responsive breakpoints and media query mixins
+
+// Breakpoint Definitions
+// -----------------------------------------------------------------------------
+$breakpoint-xs: 480px; // Extra small devices
+$breakpoint-sm: 640px; // Small devices (large phones)
+$breakpoint-md: 768px; // Medium devices (tablets)
+$breakpoint-lg: 1024px; // Large devices (desktops)
+$breakpoint-xl: 1280px; // Extra large devices
+$breakpoint-2xl: 1536px; // 2X large devices
+
+// Breakpoint Map
+// -----------------------------------------------------------------------------
+$breakpoints: (
+    'xs': $breakpoint-xs,
+    'sm': $breakpoint-sm,
+    'md': $breakpoint-md,
+    'lg': $breakpoint-lg,
+    'xl': $breakpoint-xl,
+    '2xl': $breakpoint-2xl
+);
+
+// Media Query Mixins (Mobile-First Approach)
+// -----------------------------------------------------------------------------
+
+// Min-width media queries (mobile-first)
+@mixin respond-above($breakpoint) {
+    @if map-has-key($breakpoints, $breakpoint) {
+        $value: map-get($breakpoints, $breakpoint);
+
+        @media screen and (min-width: $value) {
+            @content;
+        }
+    }
+
+    @else {
+        @warn "Breakpoint '#{$breakpoint}' not found in $breakpoints map.";
+    }
+}
+
+// Max-width media queries
+@mixin respond-below($breakpoint) {
+    @if map-has-key($breakpoints, $breakpoint) {
+        $value: map-get($breakpoints, $breakpoint);
+
+        @media screen and (max-width: $value - 1px) {
+            @content;
+        }
+    }
+
+    @else {
+        @warn "Breakpoint '#{$breakpoint}' not found in $breakpoints map.";
+    }
+}
+
+// Between two breakpoints
+@mixin respond-between($lower, $upper) {
+    @if map-has-key($breakpoints, $lower) and map-has-key($breakpoints, $upper) {
+        $lower-value: map-get($breakpoints, $lower);
+        $upper-value: map-get($breakpoints, $upper);
+
+        @media screen and (min-width: $lower-value) and (max-width: $upper-value - 1px) {
+            @content;
+        }
+    }
+
+    @else {
+        @warn "Breakpoints '#{$lower}' or '#{$upper}' not found in $breakpoints map.";
+    }
+}
+
+// Container Query Variables
+// -----------------------------------------------------------------------------
+$container-query-sm: 400px;
+$container-query-md: 500px;
+$container-query-lg: 700px;
+
+// Container Query Mixin
+// -----------------------------------------------------------------------------
+// Note: Container queries require @container rule support
+// This mixin helps standardize container query usage
+
+@mixin container-query($size) {
+    @container (min-width: $size) {
+        @content;
+    }
+}
+
+// Specific container query helpers
+@mixin container-sm {
+    @container (min-width: $container-query-sm) {
+        @content;
+    }
+}
+
+@mixin container-md {
+    @container (min-width: $container-query-md) {
+        @content;
+    }
+}
+
+@mixin container-lg {
+    @container (min-width: $container-query-lg) {
+        @content;
+    }
+}
+
+// Print Media Query
+// -----------------------------------------------------------------------------
+@mixin print {
+    @media print {
+        @content;
+    }
+}
+
+// Reduced Motion Media Query
+// -----------------------------------------------------------------------------
+@mixin prefers-reduced-motion {
+    @media (prefers-reduced-motion: reduce) {
+        @content;
+    }
+}
+
+// Dark Mode Media Query
+// -----------------------------------------------------------------------------
+@mixin dark-mode {
+    @media (prefers-color-scheme: dark) {
+        @content;
+    }
+}
+
+// High Contrast Mode Query
+// -----------------------------------------------------------------------------
+@mixin high-contrast {
+    @media (prefers-contrast: high) {
+        @content;
+    }
+}
+
+// Custom Media Query Helpers
+// -----------------------------------------------------------------------------
+
+// Landscape orientation
+@mixin landscape {
+    @media (orientation: landscape) {
+        @content;
+    }
+}
+
+// Portrait orientation
+@mixin portrait {
+    @media (orientation: portrait) {
+        @content;
+    }
+}
+
+// Retina displays
+@mixin retina {
+
+    @media (-webkit-min-device-pixel-ratio: 2),
+    (min-resolution: 192dpi) {
+        @content;
+    }
+}
+
+// Hover-capable devices
+@mixin hover-capable {
+    @media (hover: hover) and (pointer: fine) {
+        @content;
+    }
+}
+
+// Touch devices
+@mixin touch-device {
+    @media (hover: none) and (pointer: coarse) {
+        @content;
+    }
+}
+
+// Usage Examples (commented out)
+// -----------------------------------------------------------------------------
+// .element {
+//   // Mobile-first base styles
+//   font-size: 1rem;
+//
+//   // Apply at small breakpoint and above
+//   @include respond-above('sm') {
+//     font-size: 1.125rem;
+//   }
+//
+//   // Apply at large breakpoint and above
+//   @include respond-above('lg') {
+//     font-size: 1.25rem;
+//   }
+//
+//   // Only on medium devices
+//   @include respond-between('md', 'lg') {
+//     padding: 2rem;
+//   }
+//
+//   // Reduce motion if user prefers
+//   @include prefers-reduced-motion {
+//     animation: none;
+//   }
+//
+//   // Hover effects only on hover-capable devices
+//   @include hover-capable {
+//     &:hover {
+//       transform: scale(1.05);
+//     }
+//   }
+// }

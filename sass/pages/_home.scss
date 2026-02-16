@@ -1,0 +1,120 @@
+// =============================================================================
+// PAGES: HOME
+// =============================================================================
+// Home page specific styles
+
+.hero {
+    background: $gradient-hero;
+    color: $text-on-dark;
+    padding: $spacing-16 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    @include respond-above('md') {
+        padding: $spacing-24 0;
+    }
+
+    &__container {
+        @include container;
+        position: relative;
+        z-index: $z-index-normal;
+    }
+
+    &__title {
+        font-size: $h1-font-size;
+        color: $text-on-dark;
+        margin-bottom: $spacing-4;
+
+        @include respond-above('md') {
+            font-size: $font-size-4xl;
+        }
+    }
+
+    &__subtitle {
+        font-size: $body-large-font-size;
+        color: rgba($text-on-dark, 0.95);
+        margin-bottom: $spacing-8;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+
+        @include respond-above('md') {
+            font-size: $font-size-xl;
+        }
+    }
+
+    &__cta {
+        margin-top: $spacing-6;
+
+        .btn {
+            background-color: $color-white;
+            color: $color-primary;
+            padding: $spacing-4 $spacing-8;
+            font-size: $font-size-md;
+
+            &:hover {
+                background-color: $bg-alt;
+                transform: scale(1.05);
+            }
+        }
+    }
+}
+
+// Featured Stories Section
+// -----------------------------------------------------------------------------
+.featured-stories {
+    &__header {
+        text-align: center;
+        margin-bottom: $spacing-8;
+    }
+
+    &__grid {
+        // Uses .grid--auto-fit class for responsive grid
+    }
+}
+
+// About Preview Section
+// -----------------------------------------------------------------------------
+.about-preview {
+    &__content {
+        display: grid;
+        gap: $spacing-8;
+        align-items: center;
+
+        @include respond-above('md') {
+            grid-template-columns: 1.5fr 1fr;
+        }
+    }
+
+    &__text {
+        h2 {
+            margin-bottom: $spacing-4;
+        }
+
+        p {
+            margin-bottom: $spacing-4;
+        }
+    }
+
+    &__callout {
+        background-color: $bg-card;
+        padding: $spacing-6;
+        border-left: 4px solid $color-primary;
+        border-radius: $border-radius-md;
+        box-shadow: $shadow-md;
+
+        h3 {
+            display: flex;
+            align-items: center;
+            gap: $spacing-3;
+            margin-bottom: $spacing-3;
+            color: $color-primary;
+        }
+
+        p {
+            margin: 0;
+            color: $text-secondary;
+        }
+    }
+}

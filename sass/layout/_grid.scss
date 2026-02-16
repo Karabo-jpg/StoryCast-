@@ -1,0 +1,151 @@
+// =============================================================================
+// LAYOUT: GRID
+// =============================================================================
+// CSS Grid utilities and layouts
+
+// Container
+// -----------------------------------------------------------------------------
+.container {
+    @include container;
+
+    &--small {
+        max-width: $container-small;
+    }
+
+    &--medium {
+        max-width: $container-medium;
+    }
+}
+
+// Grid System
+// -----------------------------------------------------------------------------
+.grid {
+    display: grid;
+    gap: $component-gap-md;
+
+    // Gap variants
+    &--gap-sm {
+        gap: $component-gap-sm;
+    }
+
+    &--gap-lg {
+        gap: $component-gap-lg;
+    }
+
+    // Auto-fit columns (responsive without media queries)
+    &--auto-fit {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    &--auto-fill {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+    // Explicit column counts (mobile-first)
+    &--cols-1 {
+        grid-template-columns: 1fr;
+    }
+
+    &--cols-2 {
+        grid-template-columns: 1fr;
+
+        @include respond-above('sm') {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    &--cols-3 {
+        grid-template-columns: 1fr;
+
+        @include respond-above('sm') {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include respond-above('lg') {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    &--cols-4 {
+        grid-template-columns: 1fr;
+
+        @include respond-above('sm') {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include respond-above('lg') {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+}
+
+// Section Layout
+// -----------------------------------------------------------------------------
+.section {
+    padding: $section-padding-md 0;
+
+    @include respond-above('md') {
+        padding: $section-padding-lg 0;
+    }
+
+    &--sm {
+        padding: $section-padding-sm 0;
+    }
+
+    &--lg {
+        padding: $section-padding-lg 0;
+
+        @include respond-above('md') {
+            padding: $spacing-24 0;
+        }
+    }
+
+    &--alt {
+        background-color: $bg-alt;
+    }
+
+    &--dark {
+        background-color: $bg-footer;
+        color: $text-on-dark;
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: $text-on-dark;
+        }
+    }
+}
+
+// Two Column Layout
+// -----------------------------------------------------------------------------
+.two-column {
+    display: grid;
+    gap: $spacing-8;
+
+    @include respond-above('md') {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    &--sidebar {
+        @include respond-above('md') {
+            grid-template-columns: 2fr 1fr;
+        }
+    }
+
+    &--sidebar-left {
+        @include respond-above('md') {
+            grid-template-columns: 1fr 2fr;
+        }
+    }
+}
+
+// Centered Content
+// -----------------------------------------------------------------------------
+.content-centered {
+    max-width: $container-small;
+    margin-left: auto;
+    margin-right: auto;
+}

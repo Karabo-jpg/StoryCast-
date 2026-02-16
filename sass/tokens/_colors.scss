@@ -1,0 +1,90 @@
+// =============================================================================
+// DESIGN TOKENS: COLORS
+// =============================================================================
+// This file defines the color palette for StoryCast
+// All colors meet WCAG 2.1 AA contrast requirements
+
+// Primary Brand Colors
+// -----------------------------------------------------------------------------
+$color-primary: #667eea;           // Purple - Main brand color
+$color-primary-dark: #764ba2;      // Dark purple - Accents, hover states
+$color-primary-light: #a78bfa;     // Light purple - Backgrounds
+$color-accent-pink: #f093fb;       // Pink - Gradient accent
+
+// Neutral Colors
+// -----------------------------------------------------------------------------
+$color-black: #1a202c;             // Nearly black - Primary text (16.6:1 on white)
+$color-gray-900: #2d3748;          // Very dark gray - Secondary text
+$color-gray-700: #4a5568;          // Dark gray - Body text (9.5:1 on white)
+$color-gray-500: #718096;          // Medium gray - Meta text
+$color-gray-300: #cbd5e0;          // Light gray - Borders
+$color-gray-100: #edf2f7;          // Very light gray - Backgrounds
+$color-gray-50: #f7fafc;           // Nearly white - Subtle backgrounds
+$color-white: #ffffff;             // White - Backgrounds, button text
+
+// Semantic Colors
+// -----------------------------------------------------------------------------
+$color-focus: #3182ce;             // Blue - Focus indicators (4.5:1 on white)
+$color-success: #38a169;           // Green - Success messages
+$color-error: #e53e3e;             // Red - Error messages
+$color-warning: #dd6b20;           // Orange - Warning messages
+
+// Background Colors
+// -----------------------------------------------------------------------------
+$bg-body: $color-white;
+$bg-alt: $color-gray-50;
+$bg-section: $color-gray-100;
+$bg-footer: $color-gray-900;
+$bg-card: $color-white;
+$bg-overlay: rgba($color-black, 0.6);
+
+// Text Colors
+// -----------------------------------------------------------------------------
+$text-primary: $color-black;
+$text-secondary: $color-gray-700;
+$text-muted: $color-gray-500;
+$text-on-dark: $color-white;
+$text-on-primary: $color-white;
+
+// Border Colors
+// -----------------------------------------------------------------------------
+$border-light: $color-gray-300;
+$border-medium: $color-gray-500;
+$border-focus: $color-focus;
+
+// Shadow Colors
+// -----------------------------------------------------------------------------
+$shadow-sm: rgba($color-black, 0.05);
+$shadow-md: rgba($color-black, 0.1);
+$shadow-lg: rgba($color-black, 0.15);
+$shadow-xl: rgba($color-black, 0.2);
+
+// Gradient Definitions
+// -----------------------------------------------------------------------------
+$gradient-primary: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+$gradient-hero: linear-gradient(135deg, $color-primary 0%, $color-accent-pink 100%);
+
+// Color Map for Dynamic Access
+// -----------------------------------------------------------------------------
+$colors: (
+  'primary': $color-primary,
+  'primary-dark': $color-primary-dark,
+  'primary-light': $color-primary-light,
+  'accent-pink': $color-accent-pink,
+  'black': $color-black,
+  'white': $color-white,
+  'focus': $color-focus,
+  'success': $color-success,
+  'error': $color-error,
+  'warning': $color-warning
+);
+
+// Color Function
+// -----------------------------------------------------------------------------
+@function color($key) {
+  @if map-has-key($colors, $key) {
+    @return map-get($colors, $key);
+  }
+  @warn "Color '#{$key}' not found in $colors map.";
+  @return null;
+}

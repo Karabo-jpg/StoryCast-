@@ -1,0 +1,91 @@
+// =============================================================================
+// COMPONENTS: NAVIGATION
+// =============================================================================
+// Primary navigation with accessibility
+
+.nav {
+    &__list {
+        display: flex;
+        gap: $spacing-2;
+        list-style: none;
+        margin: 0;
+        align-items: center;
+
+        @include respond-above('md') {
+            gap: $spacing-6;
+        }
+    }
+
+    &__item {
+        margin: 0;
+    }
+
+    &__link {
+        display: inline-block;
+        padding: $spacing-2 $spacing-3;
+        color: $text-primary;
+        text-decoration: none;
+        font-weight: $font-weight-medium;
+        font-size: $font-size-base;
+        border-radius: $border-radius-md;
+        transition: $transition-color;
+
+        @include hover-capable {
+            &:hover {
+                color: $color-primary;
+                background-color: rgba($color-primary, 0.1);
+            }
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+
+        &--active {
+            color: $color-primary;
+            font-weight: $font-weight-semibold;
+        }
+    }
+}
+
+// Breadcrumb Navigation
+// -----------------------------------------------------------------------------
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+    font-size: $font-size-sm;
+    color: $text-muted;
+    padding: $spacing-4 0;
+    flex-wrap: wrap;
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: $spacing-2;
+
+        &::after {
+            content: '/';
+            margin-left: $spacing-2;
+            color: $border-medium;
+        }
+
+        &:last-child::after {
+            display: none;
+        }
+    }
+
+    &__link {
+        color: $color-primary;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    &__current {
+        color: $text-primary;
+        font-weight: $font-weight-medium;
+    }
+}

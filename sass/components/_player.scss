@@ -1,0 +1,145 @@
+// =============================================================================
+// COMPONENTS: MEDIA PLAYER
+// =============================================================================
+// Enhanced styles for audio and video players
+
+.media-player {
+    width: 100%;
+    background-color: $bg-section;
+    border-radius: $border-radius-lg;
+    padding: $spacing-6;
+    margin: $spacing-6 0;
+
+    &__wrapper {
+        position: relative;
+        max-width: 100%;
+    }
+
+    video,
+    audio {
+        width: 100%;
+        border-radius: $border-radius-md;
+
+        &:focus {
+            outline: 3px solid $color-focus;
+            outline-offset: 4px;
+        }
+    }
+
+    video {
+        aspect-ratio: 16 / 9;
+        background-color: $color-black;
+    }
+
+    audio {
+        display: block;
+        height: 54px;
+    }
+
+    &__caption {
+        margin-top: $spacing-4;
+        font-size: $font-size-sm;
+        color: $text-muted;
+        text-align: center;
+    }
+}
+
+// Transcript Section
+// -----------------------------------------------------------------------------
+.transcript {
+    margin: $spacing-8 0;
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $spacing-4;
+    }
+
+    &__title {
+        font-size: $h3-font-size;
+        margin: 0;
+    }
+
+    &__download {
+        font-size: $font-size-sm;
+        color: $color-primary;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    &__content {
+        background-color: $bg-alt;
+        padding: $spacing-6;
+        border-radius: $border-radius-md;
+        border-left: 4px solid $color-primary;
+        max-height: 400px;
+        overflow-y: auto;
+
+        &--expanded {
+            max-height: none;
+        }
+    }
+
+    &__text {
+        font-size: $font-size-base;
+        line-height: $line-height-relaxed;
+        color: $text-secondary;
+
+        p {
+            margin-bottom: $spacing-4;
+        }
+    }
+
+    &__timestamp {
+        display: inline-block;
+        font-family: $font-mono;
+        font-size: $font-size-sm;
+        color: $text-muted;
+        margin-right: $spacing-2;
+        font-weight: $font-weight-semibold;
+    }
+
+    &__toggle {
+        display: block;
+        margin-top: $spacing-4;
+        text-align: center;
+    }
+}
+
+// Details/Summary for expandable transcript
+// -----------------------------------------------------------------------------
+details.transcript-details {
+    margin: $spacing-8 0;
+
+    summary {
+        cursor: pointer;
+        font-size: $h3-font-size;
+        font-weight: $font-weight-semibold;
+        padding: $spacing-4;
+        background-color: $bg-alt;
+        border-radius: $border-radius-md;
+        list-style: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &::after {
+            content: ' ▼';
+            font-size: 0.8em;
+            margin-left: $spacing-2;
+        }
+
+        &:hover {
+            background-color: $bg-section;
+        }
+    }
+
+    &[open] summary::after {
+        content: ' ▲';
+    }
+}
